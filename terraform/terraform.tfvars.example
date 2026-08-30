@@ -1,0 +1,11 @@
+host                 = "203.0.113.10"
+ssh_user             = "ubuntu"
+ssh_private_key_path = "~/.ssh/id_ed25519"
+
+acme_email   = "sin66632@gmail.com"
+acme_staging = false
+
+sites = {
+  api = { domain = "api.real-magic.net", placeholder = "real-magic api: not deployed yet" }
+  www = { domain = "www.real-magic.net", placeholder = "real-magic: not deployed yet" }
+}

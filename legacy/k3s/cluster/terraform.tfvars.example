@@ -1,0 +1,24 @@
+ssh_user             = "ubuntu"
+ssh_private_key_path = "~/.ssh/id_ed25519"
+
+k3s_version = "v1.31.5+k3s1"
+
+server = {
+  host    = "203.0.113.10"
+  node_ip = "10.0.0.10"
+}
+
+agents = {
+  "worker-1" = {
+    host    = "203.0.113.11"
+    node_ip = "10.0.0.11"
+  }
+  "worker-2" = {
+    host    = "203.0.113.12"
+    node_ip = "10.0.0.12"
+    labels  = { "node-role.kubernetes.io/worker" = "true" }
+  }
+}
+
+tls_sans = ["k8s.example.com"]
+

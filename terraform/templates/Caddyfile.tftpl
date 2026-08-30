@@ -1,0 +1,23 @@
+{
+	email ${acme_email}
+%{ if acme_staging ~}
+	acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+%{ endif ~}
+	admin off
+}
+%{ for site in sites ~}
+
+${site.domain} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+%{ if site.upstream != null ~}
+	reverse_proxy ${site.upstream}
+%{ else ~}
+	respond "${site.placeholder}" 200
+%{ endif ~}
+}
+%{ endfor ~}

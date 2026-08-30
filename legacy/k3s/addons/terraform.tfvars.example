@@ -1,0 +1,10 @@
+enable_cert_manager = true
+letsencrypt_email   = "sin66632@gmail.com"
+cluster_issuer      = "letsencrypt-prod"
+
+certificates = {
+  api = { dns_names = ["api.real-magic.net"] }
+  www = { dns_names = ["www.real-magic.net"] }
+}
+
+enable_argocd = false
